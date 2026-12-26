@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gnome Mercy</title>
+<meta name="description" content="Single-player lane shooter and maths puzzle, full of garden puns. No luck, no ads.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#35203f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gnome Mercy">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon.svg">
+<style>
+:root{color-scheme:light;--ink:#35203f;--red:#e8312c;--blue:#1f6ff0;--sun:#ffcb2b;--clay:#e8733c;--leaf:#3f9d3a;--paper:#fff;--soft:#f1ecf6;--mute:#6d5a78;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#8fd768}
+body{font:600 16px/1.4 "Baloo 2",system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,b.n{font-family:"Titan One","Baloo 2",sans-serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#lab{pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--ink);border-radius:14px;background:var(--paper);min-height:46px;padding:7px 16px;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+button.go{background:var(--sun);font:400 20px/1.1 "Titan One",sans-serif;min-height:56px}
+button[disabled]{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+  <script type="module" crossorigin src="./assets/index-Bqz0RivO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D7rTvRBB.css">
+<link rel="manifest" href="./manifest.webmanifest"></head>
+<body>
+<canvas id="gl"></canvas><canvas id="lab"></canvas>
+
+<style>
+#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(max(6vh,56px) + var(--top)) 20px calc(26px + var(--bot));pointer-events:none;text-align:center}
+#home h1{font-size:min(clamp(40px,12.4vw,92px),17vh);color:#fff;-webkit-text-stroke:clamp(9px,2.4vw,16px) var(--ink);paint-order:stroke fill;filter:drop-shadow(0 6px 0 var(--ink));transform:rotate(-3deg)}
+#home .sub{display:inline-block;margin-top:16px;background:var(--ink);color:#fff;border-radius:10px;padding:4px 14px;font-size:17px}
+#home .btns{pointer-events:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,400px)}#home .go{grid-column:1/-1;font-size:24px;min-height:66px}
+#boot{position:fixed;inset:auto 0 45%;text-align:center;font:400 22px "Titan One",sans-serif}
+</style>
+<div id="boot">Watering the gnomes…</div>
+<main id="home" hidden>
+  <button id="bCloud" aria-label="Save your stars online"></button>
+  <div><h1>Gnome Mercy</h1><p class="sub">Sow fast. Take gnome prisoners.</p></div>
+  <div class="btns"><div id="invite"><span id="inF"></span><p id="inP"></p></div><button class="go" id="bPlay">Let’s grow!</button><button id="bLevels">Levels</button><button id="bDaily">Daily dig</button></div>
+</main>
+
+<style>
+#bCloud{position:absolute;top:calc(12px + var(--top));right:max(12px,env(safe-area-inset-right,0px));width:48px;height:48px;padding:0;display:grid;place-items:center;pointer-events:auto}#bCloud svg{display:block}
+body:has(#acct:not([hidden])) #home{visibility:hidden}
+#acct{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow-y:auto;padding:calc(14px + var(--top)) 14px calc(20px + var(--bot));background:linear-gradient(rgba(53,32,63,.25),rgba(53,32,63,.75))}
+#acB{width:min(100%,460px);display:grid;gap:14px;margin:auto 0 0}
+#acSay{display:flex;align-items:flex-end;gap:14px}#acF svg{display:block;border-radius:20px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+#acP{flex:1;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:11px 16px;font-size:19px;line-height:1.25;font-weight:700;text-wrap:balance}
+#acForm{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:14px 16px 16px;display:grid;gap:10px}
+#acForm label{display:grid;gap:2px;font-size:15px;font-weight:700}#acForm input{font:inherit;font-size:18px;font-weight:600;width:100%;height:50px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#acForm small{font-size:14px;line-height:1.3;color:var(--mute)}#acE{font-size:16px;font-weight:700;color:#b3202a}#acE:empty{display:none}
+#acB .go{font-size:23px;min-height:62px;border-radius:18px}#acTop{display:flex;justify-content:flex-end}
+@media(max-height:480px){#acB{width:min(100%,680px);gap:8px}#acForm{grid-template-columns:1fr 1fr}#acForm small,#acE{grid-column:1/-1}#acP{font-size:16px;padding:7px 11px}#acF svg{width:56px;height:58px}#acB .go{min-height:46px}}
+</style>
+<div id="acct" hidden role="dialog" aria-modal="true" aria-label="Your account"><form id="acB" novalidate>
+  <div id="acTop"><button type="button" class="ic s" id="acX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#35203f" stroke-width="4" stroke-linecap="round"/></svg></button></div>
+  <div id="acSay"><span id="acF"></span><p id="acP" aria-live="polite"></p></div>
+  <div id="acForm"><label>Email<input id="acMail" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false"></label><label>Password<input id="acPass" type="password" autocomplete="current-password"></label><p id="acE" role="alert"></p><small>Same email and password as the Finanze app.</small></div>
+  <button class="go" id="acGo">Sign in</button>
+</form></div>
+
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;padding:calc(10px + var(--top)) max(12px,env(safe-area-inset-right,0px)) calc(12px + var(--bot)) max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px;align-items:center}
+#hud .row{display:flex;gap:9px;align-items:center;width:min(100%,520px)}
+#hud button{pointer-events:auto;padding:0;width:48px;height:48px;flex:none;display:grid;place-items:center}#hud svg{display:block}
+#meter{flex:1;height:48px;position:relative;border:3px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 4px 0 var(--ink)}
+#meter i{position:absolute;inset:0;background:var(--clay);transform-origin:0 50%;transform:scaleX(0);transition:transform .2s}#meter.ok i{background:#58c43f}#meter.boss i{background:var(--red);transition:none}
+#meter.boss i{background:var(--red)}#meter.boss span{color:#fff}#meter span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.08;font-size:14px}#meter b{white-space:nowrap;font:400 clamp(14px,4.4vw,18px)/1 "Titan One",sans-serif}
+#hearts{height:48px;display:flex;align-items:center;gap:5px;font:400 23px/1 "Titan One",sans-serif;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:0 10px;box-shadow:0 4px 0 var(--ink)}
+#tip{margin-top:auto;background:var(--ink);color:#fff;border-radius:12px;padding:8px 15px;font-size:17px;line-height:1.3;max-width:min(92vw,430px);text-align:center}
+#bottom{margin-top:0;display:flex;justify-content:space-between;align-items:flex-end;width:min(100%,520px)}
+#gun{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 13px 3px;box-shadow:0 4px 0 var(--ink);font-size:14px;line-height:1.2}#gun b{display:block;font:400 22px/1.1 "Titan One",sans-serif}
+@media(max-height:480px){#bottom{width:100%}#tip{position:absolute;left:12px;bottom:80px;max-width:30vw}#home{padding-block:14px}#home .btns{width:min(100%,620px);grid-template-columns:1fr 1fr 1fr}#home .go{grid-column:auto;min-height:48px;font-size:19px}#home .sub{margin-top:8px}}
+#say{position:fixed;left:0;right:0;top:50%;text-align:center;pointer-events:none;font:400 clamp(34px,10vw,72px)/1 "Titan One",sans-serif;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill}
+</style>
+<div id="hud" hidden>
+  <div class="row" style="margin-bottom:auto">
+    <button id="bPause" aria-label="Pause"><svg width="20" height="22" viewBox="0 0 20 22"><rect x="2" y="1" width="5.5" height="20" rx="2" fill="#35203f"/><rect x="12.500" y="1" width="5.5" height="20" rx="2" fill="#35203f"/></svg></button>
+    <div id="meter"><i></i><span><small id="mL"></small><b id="mV"></b></span></div>
+    <div id="hearts" aria-label="Hearts"><svg width="24" height="22" viewBox="0 0 24 22"><path d="M12 21C4 14.500 1 11 1 6.800 1 3.500 3.500 1.200 6.500 1.200 8.800 1.200 11 2.600 12 4.800c1-2.200 3.200-3.600 5.500-3.600 3 0 5.500 2.300 5.500 5.600C23 11 20 14.500 12 21z" fill="#ff4d7d" stroke="#35203f" stroke-width="2"/></svg><span id="hN">3</span></div>
+  </div>
+  <div id="tip" hidden></div>
+  <div id="coach" hidden><span id="coF"></span><p><span id="coP"></span><small id="coH"></small></p></div>
+  <div id="bottom"><div id="gun"><span id="gL"></span><b id="gV"></b></div><button id="bFast" aria-label="Speed" style="font:400 18px 'Titan One'">1×</button></div>
+</div>
+<div id="say" hidden></div>
+
+<style>
+#levels{position:fixed;inset:0;overflow-y:auto;touch-action:pan-y;background:#7cc95a;overscroll-behavior:contain}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(10px + var(--top)) 12px 12px;background:var(--ink);color:#fff}.bar h2{flex:1;font-size:clamp(17px,5vw,28px);text-align:center}.bar button{color:var(--ink);box-shadow:none;border-color:#fff;padding:5px 13px}
+.opts{position:sticky;top:calc(70px + var(--top));z-index:2;display:flex;flex-wrap:wrap;gap:12px;padding:14px;background:var(--leaf);border-bottom:3px solid var(--ink)}.fair{color:#fff;width:100%}
+#racks svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+#racks text{font-family:"Baloo 2",sans-serif;font-weight:700;fill:var(--ink)}#racks .t{font-family:"Titan One",sans-serif;font-weight:400}
+.nd{cursor:pointer}.nd.off{cursor:default}.nd:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:12px}.nd:active:not(.off) .dot{transform:translateY(3px)}
+</style>
+<div id="levels" hidden><div class="bar"><button id="bBack">Back</button><h2>Up the garden path</h2><span id="shard"></span><button id="bOpt">Options</button></div><div class="opts" id="opts" hidden><button id="oWood"></button><button id="oMus" aria-pressed="true"></button><button id="oSnd" aria-pressed="true"></button><button id="oAid" aria-pressed="true"></button><button id="oTut">Play the tutorial again</button><button id="oTale">Tell me the story again</button><p class="fair">No dice in this garden. Same moves, same result, every time.</p></div><div id="racks"></div></div>
+
+<style>
+#invite{grid-column:1/-1;display:flex;align-items:flex-end;gap:12px;text-align:left}#invite svg{display:block;border-radius:18px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+#invite p,#coach p{position:relative;flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:9px 13px;font-size:16px;line-height:1.28;box-shadow:0 4px 0 var(--ink)}
+#invite p::before,#coach p::before{content:"";position:absolute;left:-11px;bottom:16px;width:14px;height:14px;background:#fff;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(45deg)}
+#coach{position:absolute;left:12px;right:12px;bottom:calc(92px + var(--bot));margin:auto;max-width:500px;display:flex;align-items:flex-end;gap:12px}#coach svg{display:block;border-radius:18px;border:3px solid var(--ink)}#coach p{font-size:17px}#coH{display:block;color:var(--blue);font-weight:700;font-size:15px;margin-top:3px}
+#coach.no p{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#shard svg{display:block}
+#talk{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px 12px calc(16px + var(--bot));background:linear-gradient(rgba(53,32,63,.1) 30%,rgba(53,32,63,.72))}
+#tkB{position:relative;width:min(100%,560px);background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:14px 16px 14px;display:grid;grid-template-columns:104px 1fr;gap:4px 14px}
+#tkF{grid-row:1/3;margin-top:-46px}#tkF svg{display:block;border-radius:20px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);transform-origin:50% 100%}@keyframes nod{40%{transform:translateY(-7px) rotate(-2deg)}}
+#tkN{font:400 21px/1 "Titan One",sans-serif}#tkJ{font-size:14px;line-height:1.1;color:var(--mute)}#tkB header{display:grid;gap:3px;align-content:end}
+#tkP{grid-column:1/-1;font-size:19px;line-height:1.34;min-height:5.4em;margin-top:8px}#tkA{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}#tkGo{min-width:46%}#tkGo.go{min-height:46px}#tkSkip{box-shadow:none;border-color:transparent;color:var(--mute);margin-right:auto}
+@media(max-height:480px){#tkP{min-height:2.8em;font-size:17px}#invite{display:none}#coach{left:auto;right:12px;bottom:70px;width:44vw}#home .btns{align-items:end}}
+</style>
+<div id="talk" hidden role="dialog" aria-modal="true" aria-labelledby="tkN"><div id="tkB"><span id="tkF"></span><header><b id="tkN"></b><small id="tkJ"></small></header><p id="tkP"></p><div id="tkA"><button id="tkSkip">Skip</button><button id="tkGo">Next</button></div></div></div>
+<style>
+/* Tutto sopra la scena: una riga in alto, un messaggio al centro, Basil e i comandi in basso */
+#panel{position:fixed;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(14px + var(--top)) max(14px,env(safe-area-inset-right,0px)) calc(20px + var(--bot)) max(14px,env(safe-area-inset-left,0px))}
+#panel button,#panel input{pointer-events:auto}
+#pnTop{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,520px);min-height:46px}#pnTop:empty{display:none}
+.pill{font:400 20px/1 "Titan One",sans-serif;background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px 8px;margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);height:46px;padding:0 10px;display:flex;align-items:center;gap:4px;font:400 19px/1 "Titan One",sans-serif}.chip svg{display:block;width:21px;height:21px}
+.ic{padding:0;width:64px;height:64px;flex:none;border-radius:18px;display:grid;place-items:center;position:relative}.ic svg{display:block}.ic.s{width:46px;height:46px;border-radius:14px}.ic.wide{flex:1;height:72px;border-radius:20px;background:var(--sun)}.ic[disabled]{background:#e4dcea;opacity:1;box-shadow:none}
+.ic .dot{position:absolute;right:-8px;top:-8px;width:20px;height:20px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}.gap46{width:46px;flex:none}
+#pnMid{text-align:center;position:absolute;left:0;right:0;top:19%;display:flex;flex-direction:column;align-items:center;gap:20px}#pnMid:empty{display:none}
+#pnMid h1{font-size:clamp(44px,14.4vw,72px);line-height:1;color:#fff;-webkit-text-stroke:11px var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}
+.big{font:400 23px/1 "Titan One",sans-serif;background:var(--ink);color:#fff;border-radius:14px;padding:9px 17px 8px}
+.won{display:flex;align-items:flex-end;justify-content:center;gap:2px}.won svg{width:clamp(76px,24.6vw,100px);height:auto;transform:rotate(-12deg) translateY(14px);overflow:visible}.won svg:nth-child(2){width:clamp(94px,30.700vw,124px);transform:none}.won svg:nth-child(3){transform:rotate(12deg) translateY(14px)}
+.won .on{animation:pop .42s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:var(--d)}@keyframes pop{from{opacity:0;scale:2.2}60%{opacity:1}}
+.score{display:flex;align-items:baseline;gap:11px;background:var(--ink);color:#fff;border-radius:16px;padding:9px 20px 6px}.score b{font:400 40px/1 "Titan One",sans-serif}.score span{color:var(--sun);font-size:18px;font-weight:700;white-space:nowrap}
+#pnBot{width:min(100%,500px);display:grid;gap:14px;margin-top:auto}
+#pnSay{display:flex;align-items:flex-end;gap:14px}#pnF svg{display:block;border-radius:20px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+#pnP{position:relative;text-wrap:balance;flex:1;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:11px 16px;font-size:20px;line-height:1.25;font-weight:700}#pnP::before{content:"";position:absolute;left:-11px;bottom:16px;width:16px;height:16px;background:#fff;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(45deg)}#pnP b{color:#1a57c2}
+#pnBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pnBox div{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:7px 12px 5px;font-size:16px;line-height:1.3;font-weight:700}#pnBox .best{background:var(--sun)}#pnBox .solo{grid-column:1/-1}#pnBox b{display:block;font:400 clamp(20px,6.4vw,26px)/1.15 "Titan One",sans-serif;white-space:nowrap}
+#pnBox .long b{font-size:clamp(15px,4.7vw,22px);line-height:1.4}
+#pnRew{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:9px 16px 6px}#pnRew label{display:flex;justify-content:space-between;font-size:16px}#pnRew b{font:400 17px/1.4 "Titan One",sans-serif}#pnRew input{width:100%;height:38px;margin:0;accent-color:var(--blue);touch-action:none}
+#pnBtn{display:flex;gap:12px;align-items:center}#pnBtn.wrap{flex-wrap:wrap}#pnBtn.wrap .ic{flex:1;height:54px}#pnBtn.wrap .go{flex:1 1 100%;order:-1}
+#pnBtn .go{white-space:nowrap;flex:1;min-height:64px;border-radius:18px;font-size:25px;display:flex;align-items:center;justify-content:center;gap:11px}
+.left{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:5px 9px 4px;font-size:17px;display:inline-flex;align-items:center;gap:4px}
+.dots{flex:1;height:64px;background:#fff;border:3px solid var(--ink);border-radius:18px;display:flex;align-items:center;justify-content:space-evenly;padding:0 8px}.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:#fff}.dots .ok{background:#58c43f}.dots .no{background:var(--red)}.dots .at{width:30px;height:30px;outline:4px solid var(--sun);outline-offset:2px}
+@media(max-height:480px){#panel{padding-block:calc(10px + var(--top)) calc(12px + var(--bot))}#pnBot{width:100%;grid-template-columns:minmax(0,32vw) minmax(0,32vw);justify-content:space-between;align-items:end;gap:8px}#pnSay{gap:10px}#pnF svg{width:62px;height:64px}#pnP{font-size:16px;padding:7px 11px}#pnBtn{grid-column:2;grid-row:1/4;align-self:end}#pnBox{grid-column:1}#pnRew{grid-column:1}#pnMid{top:9%;gap:10px}.won svg{width:64px}.won svg:nth-child(2){width:80px}#pnMid{gap:24px}.score{padding:7px 16px 4px}.score b{font-size:30px}#pnMid h1{font-size:48px}#pnBtn .go{font-size:20px;padding-inline:8px}.left{font-size:15px;padding-inline:7px}.dots{padding:0 5px}.dots i{width:13px;height:13px;border-width:2px}.dots .at{width:19px;height:19px;outline-width:3px}#pnTop{width:100%}}
+@media(max-width:380px){#pnBtn .go{font-size:22px}}
+@media(max-height:700px) and (min-height:481px){#pnBot{gap:10px}#pnF svg{width:72px;height:75px}#pnP{font-size:18px;padding:9px 13px}#pnMid{top:15%;gap:14px}}
+</style>
+<div id="panel" hidden role="dialog"><div id="pnTop"></div><div id="pnMid"></div><div id="pnBot"><div id="pnSay" hidden><span id="pnF"></span><p id="pnP" aria-live="polite"></p></div><div id="pnBox" hidden></div><div id="pnRew" hidden><label for="rw"><span>Rewind</span><b></b></label><input type="range" id="rw" min="0" step="1"></div><div id="pnBtn"></div></div></div>
+
+</body>
+</html>
